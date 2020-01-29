@@ -51,4 +51,32 @@ public class Messenger {
      }
 }
 ```
-The Messenger class must have the `@Component` annotation that the Spring Boot application is able to find it.
+The **Messenger** class must have the `@Component` annotation that the component scanner of the Spring Boot application is able to find it.
+
+For the annotations to work correctly the Messenger class must be used in context of The Spring Boot application.
+
+```
+@SpringBootApplication
+public class SpringBootPropertiesApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(SpringBootRunnerApplication.class, args);
+    }
+}
+```
+
+The Spring Boot application class as such is not capable of executing the **writeMessage()** method, but a **CommandLineRunner** is required for that.
+
+```
+@Component
+public class MessageRunner implements CommandLineRunner
+{
+    @Autowired
+    private Messenger messenger;
+    
+    @Override
+    public void run(String[] args) throws Exception
+    {
+        this.messenger.writeMessage();
+    }
+}
+```
