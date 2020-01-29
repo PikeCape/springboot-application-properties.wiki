@@ -1,5 +1,33 @@
-# SpringBoot and Application Properties
+# Spring Boot and Application Properties
 
 Application properties are an old concept that can be used conveniently for changing run-time and test configurations of your Java application.
 
-In traditional Java applications using the application properties were bit complicated, but SpringBoot makes it really easy.
+In traditional Java applications using the application properties were bit complicated, but Spring Boot makes it really easy.
+
+## Storing Application Properties
+
+Application properties are stored either into **application.properties** or **application.yml** files that are stored under the resources folder. The actual folder is located either to **src/main/resources** or **src/test/resources** depending on are the application properties used at run-time or for testing.
+
+These two file types work bit differently. Following two examples show how the message text property is documented in both of them.
+
+**application.properties**
+```
+message.text=Hello World
+```
+
+**application.yml**
+```
+message:
+     text: "Hello World
+```
+These two file types behave also bit differently when selecting the specific set of application properties.
+
+## Accessing the Application Properties
+
+In Spring Boot the values of individual application properties are accessed using the `@Value` annotation together with the variable where the value is assigned. The name of the application property is assigned as a `value` argument for the annotation.
+
+**Example**
+```
+@Value("${message.text}")
+private String messageText;
+```
