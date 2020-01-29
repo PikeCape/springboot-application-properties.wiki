@@ -31,3 +31,10 @@ In Spring Boot the values of individual application properties are accessed usin
 @Value("${message.text}")
 private String messageText;
 ```
+## Example Application
+
+The example application in this repository implements a use case where a simple Spring Boot component prints a message on the screen. The actual message text is stored as an application property.
+
+Testing of the example application uses a different value for the message text, and actually it needs to use several different values for different test cases.
+
+The message text at run-time is in English, but testing is performed in Finnish, Swedish, German and Italian.
